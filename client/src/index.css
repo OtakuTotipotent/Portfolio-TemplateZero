@@ -1,0 +1,186 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #4FC9CC;
+  --foreground: #2E3830;
+  --muted: #5DD2D5;
+  --muted-foreground: #3A4640;
+  --popover: #4FC9CC;
+  --popover-foreground: #2E3830;
+  --card: #4FC9CC;
+  --card-foreground: #2E3830;
+  --border: #3A4640;
+  --input: #5DD2D5;
+  --primary: #2E3830;
+  --primary-foreground: #4FC9CC;
+  --secondary: #5DD2D5;
+  --secondary-foreground: #2E3830;
+  --accent: #5DD2D5;
+  --accent-foreground: #2E3830;
+  --destructive: hsl(0, 84.2%, 60.2%);
+  --destructive-foreground: #4FC9CC;
+  --ring: #2E3830;
+  --radius: 0.5rem;
+  
+  /* Portfolio specific colors */
+  --robin-egg-blue: #4FC9CC;
+  --robin-egg-blue-light: #5DD2D5;
+  --robin-egg-blue-dark: #3BB8BB;
+  --black-olive: #2E3830;
+  --black-olive-light: #3A4640;
+  --black-olive-dark: #252E28;
+  --white: #FFFFFF;
+  --gray-light: #F8F9FA;
+  --gray-medium: #6C757D;
+}
+
+
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply font-sans antialiased;
+    background-color: var(--black-olive);
+    color: var(--robin-egg-blue);
+  }
+}
+
+@layer utilities {
+  /* Animations */
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.6s ease-in-out;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.6s ease-out;
+  }
+
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  /* Custom color utilities using CSS variables */
+  .bg-robin-egg-blue {
+    background-color: var(--robin-egg-blue);
+  }
+
+  .bg-robin-egg-blue-light {
+    background-color: var(--robin-egg-blue-light);
+  }
+
+  .bg-robin-egg-blue-dark {
+    background-color: var(--robin-egg-blue-dark);
+  }
+
+  .bg-black-olive {
+    background-color: var(--black-olive);
+  }
+
+  .bg-black-olive-light {
+    background-color: var(--black-olive-light);
+  }
+
+  .bg-black-olive-dark {
+    background-color: var(--black-olive-dark);
+  }
+
+  .bg-white {
+    background-color: var(--white);
+  }
+
+  .bg-gray-light {
+    background-color: var(--gray-light);
+  }
+
+  .text-robin-egg-blue {
+    color: var(--robin-egg-blue);
+  }
+
+  .text-robin-egg-blue-dark {
+    color: var(--robin-egg-blue-dark);
+  }
+
+  .text-black-olive {
+    color: var(--black-olive);
+  }
+
+  .text-black-olive-light {
+    color: var(--black-olive-light);
+  }
+
+  .text-white {
+    color: var(--white);
+  }
+
+  .text-gray-medium {
+    color: var(--gray-medium);
+  }
+
+  .border-black-olive {
+    border-color: var(--black-olive);
+  }
+
+  .border-black-olive-light {
+    border-color: var(--black-olive-light);
+  }
+
+  .border-robin-egg-blue {
+    border-color: var(--robin-egg-blue);
+  }
+
+  /* Typewriter cursor */
+  .typewriter-cursor::after {
+    content: '|';
+    animation: blink 1s infinite;
+    margin-left: 2px;
+  }
+
+  @keyframes blink {
+    0%, 50% {
+      opacity: 1;
+    }
+    51%, 100% {
+      opacity: 0;
+    }
+  }
+}
