@@ -1,4 +1,4 @@
-# Portfolio Website - Alex Johnson
+# Portfolio Website - Afnan Muhammad
 
 ## Overview
 
